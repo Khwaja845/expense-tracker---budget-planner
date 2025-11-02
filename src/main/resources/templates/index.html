@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <header>
+    <h2>💰 Expense Tracker</h2>
+    <nav>
+      <a href="/add" class="button">➕ Add Expense</a>
+      <a href="/budget" class="button">📊 Set Budget</a>
+    </nav>
+  </header>
+
+  <section>
+    <h3>Expenses</h3>
+    <div th:if="${expenses.isEmpty()}">
+      <p>No expenses recorded yet.</p>
+    </div>
+    <div th:each="expense : ${expenses}" class="card">
+      <h4 th:text="${expense.category}">Category</h4>
+      <p th:text="'Amount: ₹' + ${expense.amount}">Amount</p>
+      <div class="actions">
+        <a th:href="@{'/edit-expense/' + ${expense.id}}" class="button">✏️ Edit</a>
+        <a th:href="@{'/delete-expense/' + ${expense.id}}" class="button danger">🗑️ Delete</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Budgets</h3>
+    <div th:if="${budgets.isEmpty()}">
+      <p>No budgets set yet.</p>
+    </div>
+    <div th:each="budget : ${budgets}" class="card">
+      <h4 th:text="${budget.category}">Category</h4>
+      <p th:text="'Limit: ₹' + ${budget.budgetLimit}">Limit</p>
+      <p th:text="${alerts[budget.category]}" class="alert">Alert</p>
+      <div class="actions">
+        <a th:href="@{'/edit-budget/' + ${budget.id}}" class="button">✏️ Edit</a>
+        <a th:href="@{'/delete-budget/' + ${budget.id}}" class="button danger">🗑️ Delete</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
